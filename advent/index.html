@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новогодний календарь ожидания для детей — письма от Деда Мороза | XPlainQuests</title>
+<meta name="description" content="Адвент-календарь до Нового года: каждый день письмо от Деда Мороза, задание под возраст ребёнка и кусочек волшебной карты. 31 декабря карта приводит к подаркам. Печать или телефон, первые 7 дней бесплатно.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://xplainquests.ru/advent/">
+<meta property="og:title" content="Новогодний календарь: письма от Деда Мороза">
+<meta property="og:description" content="Каждый день — письмо, задание и кусочек волшебной карты. 31 декабря карта ведёт к подаркам.">
+<meta property="og:image" content="https://xplainquests.ru/og.jpg?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="preload" href="/fonts/rubik-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(/fonts/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(/fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(/fonts/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(/fonts/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(/fonts/rubik-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(/fonts/rubik-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Marck Script';font-weight:400;font-display:swap;src:url(/fonts/marck-script-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Marck Script';font-weight:400;font-display:swap;src:url(/fonts/marck-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#1f6b45;--red:#c8223a;--gold:#f0a020;--ink:#14281d;--paper:#fff8ec;--night:#13243d;--muted:#5c6b63}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:#f6f4f0;line-height:1.45}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:20px}
+.logo svg{width:32px;height:32px;display:block}.logo b{font-weight:800}.logo i{font-style:normal;font-weight:800;color:var(--gold)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 18px;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gold{background:var(--gold);color:#1d1d1d}.btn.red{background:var(--red)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #ddd}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+/* hero */
+.hero{margin-top:14px;border-radius:24px;padding:26px 22px;color:#fff;background:radial-gradient(circle at 85% 0%,#2d4f86 0,transparent 55%),linear-gradient(160deg,#13243d,#1d3b2f);position:relative;overflow:hidden}
+.hero h1{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:800}
+.hero p{margin:0 0 6px;font-size:17px;opacity:.92;max-width:620px}
+.flakes{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1.2px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.3px);background-size:46px 46px,29px 29px;background-position:0 0,14px 9px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0;position:relative}
+.feat div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-size:14px}
+.feat b{display:block;font-size:20px}
+@media(max-width:760px){.hero h1{font-size:26px}.feat{grid-template-columns:1fr 1fr}}
+/* form */
+.panel{background:#fff;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.panel h2{margin:0 0 10px;font-size:21px}
+.frm{display:grid;grid-template-columns:1.4fr .7fr 1fr;gap:12px;align-items:end}
+.frm label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.frm input,.frm select{width:100%;font:inherit;padding:12px;border:1.5px solid #ddd;border-radius:12px;background:#fff}
+.frm .full{grid-column:1/-1}
+.note{color:var(--muted);font-size:14px}
+@media(max-width:760px){.frm{grid-template-columns:1fr 1fr}.frm .nm{grid-column:1/-1}}
+/* calendar */
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-head h2{margin:0}
+.prog{height:10px;border-radius:9px;background:#eee;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:9px;transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.door{position:relative;aspect-ratio:1/1.08;border-radius:16px;border:0;font:inherit;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s}
+.door:hover{transform:translateY(-2px)}
+.door .d{font-size:30px;font-weight:800;line-height:1}.door .m{font-size:12px;opacity:.85}
+.door .ic{position:absolute;top:5px;right:6px;font-size:12px;opacity:.9}
+.door.c0{background:var(--red)}.door.c1{background:var(--green)}.door.c2{background:#2a4e86}.door.c3{background:#b07a12}
+.door.c0::before,.door.c1::before,.door.c2::before,.door.c3::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:rgba(255,255,255,.28)}
+.door.today{outline:4px solid var(--gold);outline-offset:2px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{outline-color:rgba(240,160,32,.35)}}
+.door.done{background:#e7efe9!important;color:var(--green);box-shadow:none}.door.done::before{display:none}
+.door.lock{filter:saturate(.35) brightness(.95);cursor:default}
+.door.pay{filter:saturate(.25) brightness(.9)}
+.door.fin{grid-column:span 2;aspect-ratio:auto;min-height:100px;background:linear-gradient(135deg,var(--red),#7a1424)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}.door .d{font-size:24px}.door.fin{grid-column:span 4;min-height:80px}}
+/* map */
+.mapwrap{position:relative;margin-top:10px;border-radius:16px;overflow:hidden;border:3px solid #6b4a1f;background:#f3e3c3}
+.mapwrap svg{display:block;width:100%;height:auto}
+.fog{transition:opacity .9s}.fog.gone{opacity:0}
+.where{margin-top:8px;font-weight:700}
+/* modal letter */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:30}
+.modal.on{display:flex}
+.letter{width:100%;max-width:560px;max-height:94vh;max-height:94dvh;overflow:auto;background:var(--paper);border-radius:20px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);border:2px solid #e4cf9e;position:relative}
+.letter .x{position:absolute;top:10px;right:10px}
+.ldate{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-weight:800}
+.lhead{font-family:'Marck Script',cursive;font-size:30px;color:var(--green);margin:4px 0 6px;line-height:1.15}
+.ltext{font-size:17px}
+.sign{font-family:'Marck Script',cursive;font-size:24px;text-align:right;color:var(--green);margin:6px 0 12px}
+.task{background:#fff;border:2px dashed var(--gold);border-radius:16px;padding:14px}
+.task .tk{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a85a00}
+.task h3{margin:2px 0 6px;font-size:20px}
+.task p{margin:0}
+.prep{margin-top:10px;font-size:14px;color:var(--muted);background:#f6f4f0;border-radius:10px;padding:8px 10px}
+.ans{margin-top:8px;font-size:14px}
+.ans summary{cursor:pointer;color:#a85a00;font-weight:700}
+.lbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.lbtns .btn{flex:1 1 160px}
+.piece{display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:10px}
+.piece svg{width:110px;height:auto;border:2px solid #6b4a1f;border-radius:8px;flex:none}
+/* paywall */
+.pw{background:linear-gradient(135deg,#13243d,#2a4e86);color:#fff;border-radius:20px;padding:18px;margin-top:14px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pw h3{margin:0 0 4px;font-size:20px}.pw p{margin:0;opacity:.9}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how div{background:#f6f4f0;border-radius:14px;padding:12px}.how b{display:block;margin-bottom:4px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1d1d;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;z-index:40;pointer-events:none}.toast.on{opacity:1}
+/* печать */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  .wrap,.modal,.toast{display:none!important}
+  #print{display:block}
+  .pp{page-break-after:always;break-after:page}
+  .pp:last-child{page-break-after:auto}
+  .ph1{font-size:22pt;font-weight:800;margin:0 0 4mm}
+  .pmap{border:1mm solid #6b4a1f;border-radius:3mm;overflow:hidden}
+  .pmap svg{width:100%;height:auto;display:block}
+  .pcards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:136mm;gap:0}
+  .pc{border:.3mm dashed #999;padding:5mm;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#fff8ec}
+  .pc .pd{font-size:10pt;font-weight:800;color:#c8223a;letter-spacing:.05em;text-transform:uppercase}
+  .pc .pl{font-size:9.6pt;line-height:1.35;margin:2mm 0}
+  .pc .pt{border:.5mm dashed #f0a020;border-radius:3mm;padding:2.5mm;background:#fff;font-size:9.6pt;line-height:1.35}
+  .pc .pt b{display:block;font-size:11pt}
+  .pc .ppc{margin-top:auto;display:flex;gap:3mm;align-items:flex-end}
+  .pc .ppc svg{width:34mm;height:auto;border:.6mm solid #6b4a1f}
+  .pc .ppc span{font-size:8pt;color:#666}
+  .pc .sig{font-family:'Marck Script',cursive;font-size:14pt;color:#1f6b45;text-align:right}
+  .pfront{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:62mm;gap:0}
+  .pfront div{border:.3mm dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:30pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pfront small{font-size:10pt;font-weight:500}
+  .pc,.pmap{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114339420','ym');ym(114339420,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#1f1f24"/><path d="M78 300 C 92 262, 130 270, 140 240 S 150 196, 178 192" fill="none" stroke="#f6f4f0" stroke-width="15" stroke-linecap="round" stroke-dasharray="1 29"/><g stroke="#f0a020" stroke-width="42" stroke-linecap="round"><line x1="196" y1="128" x2="296" y2="228"/><line x1="296" y1="128" x2="196" y2="228"/></g><path d="M310 290 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" fill="#f0a020"/></svg><b>XPlain</b><i>Quests</i></a>
+    <a class="btn sm ghost" href="/novogodnij-kvest/">🎄 Новогодний квест</a>
+  </div>
+
+  <section class="hero">
+    <div class="flakes"></div>
+    <div style="position:relative">
+      <h1>Новогодний календарь: письма от Деда Мороза</h1>
+      <p>Вредная Вьюга разорвала волшебную карту, на которой отмечено, где спрятаны подарки. Каждый день ребёнок получает письмо от Деда Мороза, выполняет задание и добывает кусочек карты. 31 декабря карта собирается — и ведёт к подаркам.</p>
+    </div>
+    <div class="feat">
+      <div><b>✉️</b>Письмо каждый день — история до самого Нового года</div>
+      <div><b>🎯</b>Задания под возраст: поделки, загадки, шифры, добрые дела</div>
+      <div><b>🗺️</b>Кусочек карты за каждое задание</div>
+      <div><b>🖨️</b>В телефоне или на печать — с любого дня декабря</div>
+    </div>
+  </section>
+
+  <section class="panel" id="setup">
+    <h2>Соберите календарь для своего ребёнка</h2>
+    <div class="frm">
+      <div class="nm"><label for="fN">Имя ребёнка</label><input id="fN" maxlength="40" placeholder="Например: Мила или Мила и Тимур" autocomplete="off"></div>
+      <div><label for="fA">Возраст</label><select id="fA"></select></div>
+      <div><label for="fS">Начать с</label><input id="fS" type="date"></div>
+      <div class="full"><label for="fW">Где 31 декабря будут спрятаны подарки? <span class="note">(можно заполнить позже — увидит только ребёнок в последний день)</span></label><input id="fW" maxlength="60" placeholder="Например: под ёлкой, в шкафу в прихожей"></div>
+    </div>
+    <div class="toolbar"><button class="btn gold" id="bMake">✨ Собрать календарь</button><span class="note" id="daysNote" style="align-self:center"></span></div>
+  </section>
+
+  <section class="panel" id="calSec" hidden>
+    <div class="cal-head">
+      <h2 id="calTitle">Календарь</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="bEdit">✏️ Изменить</button><button class="btn sm ghost" id="bPrint">🖨️ Распечатать</button></div>
+    </div>
+    <div class="prog"><i id="progBar" style="width:0"></i></div>
+    <div class="note" id="progTxt"></div>
+    <div class="grid" id="grid"></div>
+    <div id="pwBox"></div>
+    <h2 style="margin:18px 0 0;font-size:19px">🗺️ Волшебная карта Деда Мороза</h2>
+    <div class="note">Каждый выполненный день открывает кусочек. Когда откроются все — станет видно, где спрятан мешок с подарками.</div>
+    <div class="mapwrap" id="mapBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Как это работает</h2>
+    <div class="how">
+      <div><b>1. Каждое утро — окошко</b>Ребёнок открывает окошко сегодняшнего дня в телефоне или достаёт распечатанное письмо из конверта.</div>
+      <div><b>2. Задание дня</b>Короткое, на 10–30 минут: поделка, загадка, шифр, игра или доброе дело. Сложные — в выходные.</div>
+      <div><b>3. Кусочек карты</b>Выполнили — открывается кусочек карты. 31 декабря крестик покажет, где спрятаны подарки.</div>
+    </div>
+    <p class="note" style="margin:12px 0 0">Первые 7 дней — бесплатно. Хотите в новогоднюю ночь настоящее приключение? <a href="/novogodnij-kvest/">Соберите новогодний квест</a> — календарь подводит прямо к нему.</p>
+  </section>
+</div>
+
+<div class="modal" id="mod"><div class="letter" id="letter" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+
+<script src="/advent/data.js?v=79d8f117"></script>
+<script>
+(function(){
+var FREE=7, PRICE=299;
+var $=function(id){return document.getElementById(id)};
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+function goal(n,p){ try{ ym(114339420,'reachGoal',n,p||{}); }catch(e){} }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('on'); },2200); }
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parse(s){ var p=String(s||'').split('-'); return new Date(+p[0],(+p[1]||1)-1,+p[2]||1); }
+function today(){ var q=new URLSearchParams(location.search).get('today'); return q?parse(q):new Date(new Date().toDateString()); }
+function nyOf(d){ return new Date(d.getMonth()===0&&d.getDate()<=10?d.getFullYear()-1:d.getFullYear(),11,31); }
+function seedRng(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return function(){ h+=0x6D2B79F5; var t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+
+/* ---------- настройки ---------- */
+var S=store('xpq_adv')||{};
+(function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
+var A=$('fA'); for(var a=4;a<=10;a++){ var o=document.createElement('option'); o.value=a; o.textContent=a+(a===4?' года':' лет'); A.appendChild(o); }
+var T0=today(), NY=nyOf(T0);
+var minStart=new Date(NY.getFullYear(),11,1), defStart=T0<minStart?minStart:(T0>NY?NY:T0);
+$('fS').min=ymd(new Date(NY.getFullYear(),10,1)); $('fS').max=ymd(NY);
+$('fN').value=S.n||''; A.value=S.a||6; $('fS').value=S.s||ymd(defStart); $('fW').value=S.w||'';
+function daysFrom(s){ return Math.max(1,Math.min(31,Math.round((NY-parse(s))/864e5)+1)); }
+function upNote(){ var n=daysFrom($('fS').value); $('daysNote').textContent=n+' '+plural(n,'день','дня','дней')+' до Нового года · первые 7 бесплатно'; }
+function plural(n,a,b,c){ n=Math.abs(n)%100; var m=n%10; return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c; }
+$('fS').onchange=upNote; upNote();
+
+/* ---------- генерация ---------- */
+function build(){
+  var start=parse(S.s), n=daysFrom(S.s), age=+S.a, rnd=seedRng((S.n||'')+'|'+S.s+'|'+age);
+  var pool=ADV.tasks.filter(function(t){ return t.a[0]<=age&&t.a[1]>=age; });
+  var wk=pool.filter(function(t){ return t.w; }), lite=pool.filter(function(t){ return !t.w; });
+  function shuf(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  wk=shuf(wk); lite=shuf(lite);
+  var days=[], used={}, lastK='';
+  for(var i=0;i<n;i++){
+    var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i), t=null;
+    if(i===n-1&&n>1){ t=ADV.lastTask; }
+    else {
+      var weekend=d.getDay()===0||d.getDay()===6;
+      var src=(weekend&&wk.some(function(x){ return !used[x.id]; }))?wk:lite;
+      t=src.find(function(x){ return !used[x.id]&&x.k!==lastK; })||src.find(function(x){ return !used[x.id]; })||lite.concat(wk).find(function(x){ return !used[x.id]; });
+      if(!t){ used={}; t=lite[i%lite.length]; }
+      used[t.id]=1; lastK=t.k;
+    }
+    var beat;
+    if(i===0) beat=ADV.opening;
+    else if(i===n-1) beat=ADV.finale;
+    else { var mid=n-2, k=mid<=1?0:Math.round((i-1)*(ADV.beats.length-1)/Math.max(1,mid-1)); beat=ADV.beats[Math.min(ADV.beats.length-1,k)]; }
+    days.push({i:i,date:d,task:t,beat:beat.replace(/\{N\}/g,S.n)});
+  }
+  return days;
+}
+
+/* ---------- карта ---------- */
+var MAP_W=600, MAP_H=420;
+function grid(n){ var c=Math.ceil(Math.sqrt(n*MAP_W/MAP_H)), r=Math.ceil(n/c); while((c-1)*r>=n) c--; return {c:c,r:r}; }
+function mapArt(where){
+  return '<rect width="600" height="420" fill="#f3e3c3"/>'+
+  '<rect x="6" y="6" width="588" height="408" fill="none" stroke="#c9a46a" stroke-width="3" stroke-dasharray="10 6"/>'+
+  '<path d="M0 300 C 90 280, 140 330, 230 310 S 400 250, 470 290 S 560 330, 600 300 L600 420 L0 420Z" fill="#dfeef7"/>'+
+  '<path d="M40 360 C 120 345, 180 385, 260 370" fill="none" stroke="#b6d6ea" stroke-width="6" stroke-linecap="round"/>'+
+  '<g font-size="34" text-anchor="middle">'+
+  '<text x="70" y="80">🏔️</text><text x="140" y="60">🏔️</text><text x="530" y="70">🏰</text><text x="545" y="105" font-size="13" font-family="Rubik" fill="#41566e">замок Вьюги</text>'+
+  '<text x="90" y="200">🌲</text><text x="130" y="230">🌲</text><text x="60" y="245">🌲</text><text x="175" y="190">🌲</text><text x="150" y="160">🌲</text>'+
+  '<text x="300" y="120">🏠</text><text x="300" y="145" font-size="13" font-family="Rubik" fill="#6b4a1f">избушка Деда Мороза</text>'+
+  '<text x="420" y="205">🦌</text><text x="455" y="215">🦌</text><text x="250" y="250">⛄</text><text x="380" y="370">⛸️</text><text x="330" y="385" font-size="13" font-family="Rubik" fill="#41566e">замёрзшее озеро</text>'+
+  '<text x="520" y="250">🌲</text><text x="560" y="230">🌲</text><text x="210" y="95">❄️</text><text x="420" y="60">❄️</text><text x="30" y="150">❄️</text>'+
+  '</g>'+
+  '<path d="M300 150 C 290 200, 230 210, 250 270 S 360 300, 420 240 S 520 280, 505 330" fill="none" stroke="#a0522d" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>'+
+  '<g transform="translate(505 340)"><circle r="30" fill="#fff4" /><path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#c8223a" stroke-width="9" stroke-linecap="round"/><text y="52" text-anchor="middle" font-size="26">🎁</text></g>'+
+  (where?'<g><rect x="380" y="388" width="214" height="26" rx="8" fill="#fff" stroke="#c8223a" stroke-width="2"/><text x="487" y="406" text-anchor="middle" font-family="Rubik" font-weight="700" font-size="13" fill="#c8223a">'+esc(where.slice(0,34))+'</text></g>':'')+
+  '<g transform="translate(40 380)"><circle r="22" fill="#fff" stroke="#6b4a1f" stroke-width="2"/><text y="-8" text-anchor="middle" font-size="11" font-family="Rubik" font-weight="800">С</text><path d="M0 -4 L4 6 L0 3 L-4 6Z" fill="#c8223a"/></g>';
+}
+function mapSVG(n,openSet,where,showAll){
+  var g=grid(n), cw=MAP_W/g.c, ch=MAP_H/g.r, fog='';
+  for(var k=0;k<g.c*g.r;k++){
+    var x=(k%g.c)*cw, y=Math.floor(k/g.c)*ch, open=showAll||(k<n?openSet[k]:Object.keys(openSet).length>=n);
+    fog+='<g class="fog'+(open?' gone':'')+'" data-k="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" fill="#cfe1ee" stroke="#fff" stroke-width="2"/><text x="'+(x+cw/2)+'" y="'+(y+ch/2+6)+'" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="'+Math.min(22,ch/3)+'" fill="#7f9db5">'+(k<n?'❄ '+(k+1):'❄')+'</text></g>';
+  }
+  var showWhere=where&&(showAll||Object.keys(openSet).length>=n);
+  return '<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">'+mapArt(showWhere?where:'')+fog+'</svg>';
+}
+function pieceSVG(n,k){
+  var g=grid(n), cw=MAP_W/g.c, ch=MAP_H/g.r, x=(k%g.c)*cw, y=Math.floor(k/g.c)*ch;
+  return '<svg viewBox="'+x+' '+y+' '+cw+' '+ch+'" xmlns="http://www.w3.org/2000/svg">'+mapArt('')+'<text x="'+(x+6)+'" y="'+(y+16)+'" font-family="Rubik" font-weight="800" font-size="'+Math.max(12,ch/9)+'" fill="#6b4a1f">'+(k+1)+'</text></svg>';
+}
+
+/* ---------- календарь ---------- */
+var DAYS=[], DONE=store('xpq_adv_done')||{}, PAID=!!store('xpq_adv_paid');
+function key(){ return (S.n||'')+'|'+S.s; }
+function doneSet(){ return DONE[key()]||(DONE[key()]={}); }
+function fmt(d){ return d.getDate()+' '+MON[d.getMonth()]; }
+function render(){
+  DAYS=build(); var n=DAYS.length, dn=doneSet(), cnt=Object.keys(dn).length, t=today();
+  $('calSec').hidden=false;
+  $('calTitle').textContent='🎄 '+(S.n?S.n+' — календарь ожидания':'Календарь ожидания');
+  $('progBar').style.width=(cnt/n*100)+'%';
+  $('progTxt').textContent='Собрано кусочков карты: '+cnt+' из '+n+(cnt>=n?' — карта готова! 🎉':'');
+  var h='';
+  DAYS.forEach(function(d){
+    var st=d.date>t?'lock':'', isT=+d.date===+t, paywall=!PAID&&d.i>=FREE, cls='door c'+(d.i%4);
+    if(dn[d.i]) cls+=' done'; else if(isT) cls+=' today';
+    if(st) cls+=' lock'; if(paywall) cls+=' pay'; if(d.i===n-1&&n>1) cls+=' fin';
+    var ic=dn[d.i]?'✓':paywall?'🔒':st?'❄':'';
+    h+='<button class="'+cls+'" data-i="'+d.i+'"><span class="ic">'+ic+'</span><span class="d">'+d.date.getDate()+'</span><span class="m">'+(d.i===n-1&&n>1?'карта собрана — ищем подарки!':MON[d.date.getMonth()])+'</span></button>';
+  });
+  $('grid').innerHTML=h;
+  $('mapBox').innerHTML=mapSVG(n,dn,S.w,false);
+  $('pwBox').innerHTML=(!PAID&&n>FREE)?'<div class="pw"><div><h3>🔓 Открыть все '+n+' '+plural(n,'день','дня','дней')+' — '+PRICE+' ₽</h3><p>Первые '+FREE+' дней бесплатно. Полный календарь — письма до самого 31 декабря, все кусочки карты и печать всех карточек.</p></div><button class="btn gold" id="bPay">Открыть полный календарь</button></div>':'';
+  if($('bPay')) $('bPay').onclick=pay;
+}
+function openDay(i){
+  var d=DAYS[i], n=DAYS.length, t=today();
+  if(!PAID&&i>=FREE){ goal('adv_paywall',{day:i+1}); return pay(); }
+  if(d.date>t){ toast('Это окошко откроется '+fmt(d.date)+' ❄'); return; }
+  var dn=doneSet(), tk=d.task, last=i===n-1&&n>1;
+  var h='<button class="btn sm ghost x" data-close aria-label="Закрыть">✕</button>'+
+    '<div class="ldate">'+fmt(d.date)+', '+WD[d.date.getDay()]+' · день '+(i+1)+' из '+n+'</div>'+
+    '<div class="lhead">'+(i===0||last?'Здравствуйте, '+esc(S.n)+'!':'Дорогие помощники!')+'</div>'+
+    '<div class="ltext">'+esc(i===0?d.beat.replace(/^Здравствуйте, [^!]+! /,''):last?d.beat.replace(/^Ура, [^!]+! /,'Ура! '):d.beat)+'</div>'+
+    '<div class="sign">Дед Мороз</div>'+
+    (last?'<div class="mapwrap">'+mapSVG(n,dn,S.w,true)+'</div>'+(S.w?'<p class="where">🎁 Подарки спрятаны: '+esc(S.w)+'</p>':'<p class="note">Взрослым: впишите в «Изменить», где спрятаны подарки, — и место появится на карте.</p>')+
+      '<p class="note">Хотите, чтобы поиск подарков стал целым приключением? <a href="/create/?theme=ny">Соберите новогодний квест</a> — с письмом, заданиями и сертификатами.</p>'
+     :'<div class="task"><div class="tk">'+tk.e+' Задание дня · '+esc(tk.k)+'</div><h3>'+esc(tk.t)+'</h3><p>'+esc(tk.x)+'</p>'+
+      (tk.ans?'<details class="ans"><summary>Ответ для взрослого</summary>'+esc(tk.ans.toUpperCase())+'</details>':'')+
+      (tk.prep?'<div class="prep">👩 Взрослому: '+esc(tk.prep)+'</div>':'')+'</div>'+
+      '<div class="piece">'+pieceSVG(n,i)+'<div><b>Награда: кусочек карты №'+(i+1)+'</b><div class="note">'+(dn[i]?'Уже на карте ✓':'Появится на карте, когда задание выполнено.')+'</div></div></div>')+
+    '<div class="lbtns">'+('speechSynthesis' in window?'<button class="btn ghost" id="bVoice">🔊 Прочитать письмо</button>':'')+
+    (last?'<button class="btn red" data-close>🎄 С Новым годом!</button>':dn[i]?'<button class="btn ghost" data-close>Закрыть</button>':'<button class="btn" id="bDone">✅ Выполнили! Получить кусочек</button>')+'</div>';
+  $('letter').innerHTML=h; $('mod').classList.add('on'); goal('adv_open',{day:i+1});
+  if(last&&!dn[i]){ dn[i]=1; store('xpq_adv_done',DONE); }
+  if($('bVoice')) $('bVoice').onclick=function(){ speak(d); };
+  if($('bDone')) $('bDone').onclick=function(){
+    dn[i]=1; store('xpq_adv_done',DONE); close(); render(); goal('adv_done',{day:i+1});
+    var f=document.querySelector('#mapBox .fog[data-k="'+i+'"]'); if(f){ f.classList.remove('gone'); setTimeout(function(){ f.classList.add('gone'); },60); $('mapBox').scrollIntoView({behavior:'smooth',block:'center'}); }
+    toast('Кусочек №'+(i+1)+' на карте! ✨');
+  };
+}
+function speak(d){
+  try{ speechSynthesis.cancel();
+    var txt=d.beat+' '+(d.task.id==='fin'?'':'Задание дня: '+d.task.t+'. '+d.task.x)+' Ваш Дед Мороз.';
+    var u=new SpeechSynthesisUtterance(txt); u.lang='ru-RU'; u.rate=.95; u.pitch=.8;
+    var v=speechSynthesis.getVoices().filter(function(x){ return /^ru/i.test(x.lang); }); if(v.length) u.voice=v.find(function(x){ return /male|муж|dmitr|yuri|pavel|maxim/i.test(x.name); })||v[0];
+    speechSynthesis.speak(u); goal('adv_voice');
+  }catch(e){ toast('Не получилось включить голос на этом устройстве'); }
+}
+function close(){ $('mod').classList.remove('on'); try{ speechSynthesis.cancel(); }catch(e){} }
+$('mod').addEventListener('click',function(e){ if(e.target===$('mod')||e.target.closest('[data-close]')) close(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+$('grid').addEventListener('click',function(e){ var b=e.target.closest('.door'); if(b) openDay(+b.dataset.i); });
+function pay(){ goal('adv_pay_click'); toast('Оплата 299 ₽ подключается — скоро будет доступна'); }
+
+/* ---------- печать ---------- */
+function printAll(){
+  var n=DAYS.length, lim=PAID?n:Math.min(n,FREE), h='';
+  h+='<div class="pp"><div class="ph1">🗺️ Волшебная карта Деда Мороза'+(S.n?' — '+esc(S.n):'')+'</div><p style="font-size:10pt;margin:0 0 4mm">Каждый день вырезайте кусочек карты с карточки и приклеивайте на свой номер. Когда соберёте все — станет видно, где спрятаны подарки!</p><div class="pmap">'+mapSVG(n,{},'',false)+'</div>'+
+     '<p style="font-size:9pt;color:#555;margin-top:5mm"><b>Для взрослых.</b> Распечатайте карточки, сложите каждую пополам и пронумеруйте (листы с номерами дней — в конце). Каждое утро отдавайте ребёнку одну карточку. Если задание нужно подготовить заранее — на карточке есть пометка «Взрослому». '+(lim<n?'Сейчас напечатаны первые '+lim+' дней; полный календарь — на xplainquests.ru/advent.':'')+'</p></div>';
+  for(var p=0;p<lim;p+=4){
+    h+='<div class="pp"><div class="pcards">';
+    for(var i=p;i<Math.min(lim,p+4);i++){ var d=DAYS[i], tk=d.task, last=i===n-1&&n>1;
+      h+='<div class="pc"><div class="pd">'+fmt(d.date)+' · день '+(i+1)+'</div><div class="pl">'+esc(d.beat)+'</div><div class="sig">Дед Мороз</div>'+
+        (last?'<div class="pt"><b>🗺️ Найдите подарок!</b>Посмотрите на собранную карту — крестик покажет, где спрятан мешок с подарками.</div>':
+        '<div class="pt"><b>'+tk.e+' '+esc(tk.t)+'</b>'+esc(tk.x)+(tk.prep?'<div style="font-size:8pt;color:#666;margin-top:1.5mm">Взрослому: '+esc(tk.prep)+'</div>':'')+(tk.ans?'<div style="font-size:7pt;color:#999;margin-top:1mm;transform:rotate(180deg);text-align:right">ответ: '+esc(tk.ans)+'</div>':'')+'</div>')+
+        '<div class="ppc">'+pieceSVG(n,i)+'<span>✂ Кусочек карты №'+(i+1)+'<br>вырежьте и приклейте на карту</span></div></div>';
+    }
+    h+='</div></div>';
+  }
+  h+='<div class="pp"><div class="ph1" style="font-size:14pt">Номера для конвертов или окошек</div><div class="pfront">';
+  var cols=['#c8223a','#1f6b45','#2a4e86','#b07a12'];
+  for(var i=0;i<lim;i++) h+='<div style="background:'+cols[i%4]+'">'+DAYS[i].date.getDate()+'<small>'+MON[DAYS[i].date.getMonth()]+'</small></div>';
+  h+='</div></div>';
+  $('print').innerHTML=h; goal('adv_print',{days:lim});
+  setTimeout(function(){ window.print(); },300);
+}
+$('bPrint').onclick=printAll;
+
+/* ---------- запуск ---------- */
+$('bMake').onclick=function(){
+  var nm=$('fN').value.trim(); if(!nm){ $('fN').focus(); toast('Впишите имя ребёнка'); return; }
+  S={n:nm,a:+A.value,s:$('fS').value||ymd(defStart),w:$('fW').value.trim()}; store('xpq_adv',S);
+  history.replaceState(null,'','#n='+encodeURIComponent(S.n)+'&a='+S.a+'&s='+S.s);
+  render(); goal('adv_make',{days:DAYS.length,age:S.a}); $('setup').hidden=true; $('calSec').scrollIntoView({behavior:'smooth'});
+};
+$('bEdit').onclick=function(){ $('setup').hidden=false; $('setup').scrollIntoView({behavior:'smooth'}); };
+if(S.n){ $('setup').hidden=true; render(); }
+})();
+</script>
+</body>
+</html>
