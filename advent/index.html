@@ -172,6 +172,7 @@ a{color:inherit}
     </div>
     <div class="prog"><i id="progBar" style="width:0"></i></div>
     <div class="note" id="progTxt"></div>
+    <div class="note" id="cloudNote" style="margin-top:4px"></div>
     <div class="grid" id="grid"></div>
     <div id="pwBox"></div>
     <h2 style="margin:18px 0 0;font-size:19px">🗺️ Волшебная карта Деда Мороза</h2>
@@ -225,7 +226,7 @@ function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getIt
 
 /* ---------- настройки ---------- */
 var S=store('xpq_adv')||{};
-(function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
+(function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ if(S.n!==h.get('n')||S.s!==h.get('s')) S.id=null; S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
 var A=$('fA'); for(var a=4;a<=10;a++){ var o=document.createElement('option'); o.value=a; o.textContent=a+(a===4?' года':' лет'); A.appendChild(o); }
 var T0=today(), NY=nyOf(T0);
 function daysFrom(s){ return Math.max(1,Math.min(31,Math.round((NY-parse(s))/864e5)+1)); }
@@ -323,6 +324,31 @@ function activate(key){
   });
 }
 function key(){ return (S.n||'')+'|'+S.s; }
+/* ---------- кабинет: календарь в «Мои квесты» + профиль ---------- */
+var TOK=''; try{ TOK=localStorage.getItem('xpq_tok')||''; }catch(e){}
+function qAllL(){ try{ return JSON.parse(localStorage.getItem('xpq_quests')||'{}')||{}; }catch(e){ return {}; } }
+function qPutL(r){ var all=qAllL(); all[r.id]=r; try{ localStorage.setItem('xpq_quests',JSON.stringify(all)); }catch(e){} }
+function newId(){ var a='abcdefghijkmnpqrstuvwxyz23456789',x='adv'; for(var i=0;i<9;i++) x+=a[Math.floor(Math.random()*a.length)]; return x; }
+function api(a,b){ return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){ return r.json().then(function(d){ if(!r.ok||d.error){ var e=new Error(d.error||'Ошибка'); e.status=r.status; throw e; } return d; }); }); }
+function cloudNote(){ var e=$('cloudNote'); if(!e) return;
+  e.innerHTML=TOK?'☁️ Календарь сохранён в профиле — он в разделе «<a href="/my/">Мои квесты</a>» на любом устройстве.':'💾 Календарь сохранён в разделе «<a href="/my/">Мои квесты</a>» в этом браузере. <a href="/my/#login">Войдите</a>, чтобы открыть его на телефоне и любом другом устройстве.'; }
+var CT=null;
+function cloudSave(){
+  if(!S.id||!S.n) return;
+  var r={id:S.id,kind:'advent',params:{n:S.n,a:+S.a||6,s:S.s,w:S.w||''},done:doneSet(),created:S.c||nowS(),updated:nowS()};
+  qPutL(r); cloudNote(); clearTimeout(CT);
+  if(TOK) CT=setTimeout(function(){ api('qsave',{token:TOK,quest:r}).catch(function(e){ if(e.status===401){ TOK=''; try{ localStorage.setItem('xpq_tok',''); }catch(x){} cloudNote(); } }); },500);
+}
+function loadRec(r){
+  S={id:r.id,n:r.params.n,a:+r.params.a||6,s:r.params.s,w:r.params.w||'',c:r.created}; store('xpq_adv',S);
+  var k=key(), cur=DONE[k]||{}; Object.keys(r.done||{}).forEach(function(i){ cur[i]=1; }); DONE[k]=cur; store('xpq_adv_done',DONE);
+}
+if(TOK) api('me',{token:TOK}).then(function(d){
+  var L=[]; try{ L=JSON.parse(localStorage.getItem('xpq_lics')||'[]')||[]; }catch(e){}
+  ((d.profile||{}).keys||[]).forEach(function(k){ L=L.filter(function(l){ return l.key!==k.key; }); L.push({key:k.key,tariff:k.tariff,exp:k.exp,bind:k.bind,checked:nowS()}); });
+  try{ localStorage.setItem('xpq_lics',JSON.stringify(L)); }catch(e){}
+  var was=PAID; checkPaid(); if(PAID&&!was&&DAYS.length) render();
+}).catch(function(e){ if(e.status===401){ TOK=''; try{ localStorage.setItem('xpq_tok',''); }catch(x){} cloudNote(); } });
 function doneSet(){ return DONE[key()]||(DONE[key()]={}); }
 function fmt(d){ return d.getDate()+' '+MON[d.getMonth()]; }
 function render(){
@@ -363,10 +389,10 @@ function openDay(i){
     '<div class="lbtns">'+('speechSynthesis' in window?'<button class="btn ghost" id="bVoice">🔊 Прочитать письмо</button>':'')+
     (last?'<button class="btn red" data-close>🎄 С Новым годом!</button>':dn[i]?'<button class="btn ghost" data-close>Закрыть</button>':'<button class="btn" id="bDone">✅ Выполнили! Получить кусочек</button>')+'</div>';
   $('letter').innerHTML=h; $('mod').classList.add('on'); goal('adv_open',{day:i+1});
-  if(last&&!dn[i]){ dn[i]=1; store('xpq_adv_done',DONE); }
+  if(last&&!dn[i]){ dn[i]=1; store('xpq_adv_done',DONE); cloudSave(); }
   if($('bVoice')) $('bVoice').onclick=function(){ speak(d); };
   if($('bDone')) $('bDone').onclick=function(){
-    dn[i]=1; store('xpq_adv_done',DONE); close(); render(); goal('adv_done',{day:i+1});
+    dn[i]=1; store('xpq_adv_done',DONE); cloudSave(); close(); render(); goal('adv_done',{day:i+1});
     var f=document.querySelector('#mapBox .fog[data-k="'+i+'"]'); if(f){ f.classList.remove('gone'); setTimeout(function(){ f.classList.add('gone'); },60); $('mapBox').scrollIntoView({behavior:'smooth',block:'center'}); }
     toast('Кусочек №'+(i+1)+' на карте! ✨');
   };
@@ -437,12 +463,24 @@ $('bPrint').onclick=printAll;
 /* ---------- запуск ---------- */
 $('bMake').onclick=function(){
   var nm=$('fN').value.trim(); if(!nm){ $('fN').focus(); toast('Впишите имя ребёнка'); return; }
-  S={n:nm,a:+A.value,s:ymd(startOf(+$('fD').value||defD)),w:$('fW').value.trim()}; store('xpq_adv',S);
+  var same=S.id&&S.n===nm; S={id:same?S.id:newId(),c:same?S.c:nowS(),n:nm,a:+A.value,s:ymd(startOf(+$('fD').value||defD)),w:$('fW').value.trim()}; store('xpq_adv',S);
   history.replaceState(null,'','#n='+encodeURIComponent(S.n)+'&a='+S.a+'&s='+S.s);
-  render(); goal('adv_make',{days:DAYS.length,age:S.a}); $('setup').hidden=true; $('calSec').scrollIntoView({behavior:'smooth'});
+  render(); cloudSave(); goal('adv_make',{days:DAYS.length,age:S.a}); $('setup').hidden=true; $('calSec').scrollIntoView({behavior:'smooth'});
 };
 $('bEdit').onclick=function(){ setD(DAYS.length); $('setup').hidden=false; $('setup').scrollIntoView({behavior:'smooth'}); };
-if(S.n){ $('setup').hidden=true; render(); }
+function boot(){
+  if(!S.n) return;
+  if(!S.id){ S.id=newId(); S.c=nowS(); store('xpq_adv',S); }
+  $('fN').value=S.n; A.value=S.a||6; $('fW').value=S.w||''; setD(daysFrom(S.s));
+  $('setup').hidden=true; render(); cloudSave();
+}
+var QID=new URLSearchParams(location.search).get('id');
+if(QID){
+  var r0=qAllL()[QID];
+  if(r0&&r0.kind==='advent'){ loadRec(r0); boot(); }
+  else if(TOK){ api('qlist',{token:TOK}).then(function(d){ var r2=(d.items||[]).filter(function(x){ return x.id===QID; })[0]; if(r2&&r2.kind==='advent'){ qPutL(r2); loadRec(r2); } else toast('Календарь не найден'); boot(); }).catch(boot); }
+  else { toast('Календарь не найден в этом браузере — войдите в профиль, где он сохранён'); boot(); }
+} else boot();
 })();
 </script>
 </body>
