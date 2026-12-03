@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Новогодний календарь ожидания для детей — письма от Деда Мороза | XPlainQuests</title>
-<meta name="description" content="Адвент-календарь до Нового года: каждый день письмо от Деда Мороза, задание под возраст ребёнка и кусочек волшебной карты. 31 декабря карта приводит к подаркам. Печать или телефон, первые 7 дней бесплатно.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Адвент-календарь до Нового года: каждый день письмо от Деда Мороза, задание под возраст ребёнка и кусочек волшебной карты. 31 декабря карта приводит к подаркам. От 7 до 31 дня, печать или телефон, первые дни бесплатно.">
 <link rel="canonical" href="https://xplainquests.ru/advent/">
 <meta property="og:title" content="Новогодний календарь: письма от Деда Мороза">
 <meta property="og:description" content="Каждый день — письмо, задание и кусочек волшебной карты. 31 декабря карта ведёт к подаркам.">
@@ -39,7 +38,8 @@ a{color:inherit}
 .hero{margin-top:14px;border-radius:24px;padding:26px 22px;color:#fff;background:radial-gradient(circle at 85% 0%,#2d4f86 0,transparent 55%),linear-gradient(160deg,#13243d,#1d3b2f);position:relative;overflow:hidden}
 .hero h1{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:800}
 .hero p{margin:0 0 6px;font-size:17px;opacity:.92;max-width:620px}
-.flakes{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1.2px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.3px);background-size:46px 46px,29px 29px;background-position:0 0,14px 9px}
+.flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flakes svg{position:absolute;fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3}.flakes .f1{width:260px;right:-60px;top:-70px;opacity:.09}.flakes .f2{width:150px;right:150px;bottom:-50px;opacity:.06}.flakes .f3{width:110px;left:-30px;bottom:30px;opacity:.05}@media(max-width:760px){.flakes .f1{width:200px;right:-70px;top:-60px}.flakes .f2,.flakes .f3{display:none}}
+.dsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dchip{font:inherit;font-weight:700;border:1.5px solid #ddd;background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer}.dchip.on{background:var(--green);border-color:var(--green);color:#fff}.drange{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}.drange input{flex:1;accent-color:var(--green);padding:0;border:0}.drange b{min-width:64px;font-size:18px}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0;position:relative}
 .feat div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-size:14px}
 .feat b{display:block;font-size:20px}
@@ -141,7 +141,7 @@ a{color:inherit}
   </div>
 
   <section class="hero">
-    <div class="flakes"></div>
+    <div class="flakes"><svg class="f1" viewBox="0 0 100 100"><path d="M50 4v92M10 27l80 46M10 73l80-46M50 4l-9 9M50 4l9 9M50 96l-9-9M50 96l9-9M10 27l3 12M10 27l12-3M90 73l-3-12M90 73l-12 3M10 73l12 3M10 73l3-12M90 27l-12-3M90 27l-3 12M50 22l-8-6M50 22l8-6M50 78l-8 6M50 78l8 6"/></svg><svg class="f2" viewBox="0 0 100 100"><path d="M50 4v92M10 27l80 46M10 73l80-46M50 4l-9 9M50 4l9 9M50 96l-9-9M50 96l9-9M10 27l3 12M10 27l12-3M90 73l-3-12M90 73l-12 3M10 73l12 3M10 73l3-12M90 27l-12-3M90 27l-3 12M50 22l-8-6M50 22l8-6M50 78l-8 6M50 78l8 6"/></svg><svg class="f3" viewBox="0 0 100 100"><path d="M50 4v92M10 27l80 46M10 73l80-46M50 4l-9 9M50 4l9 9M50 96l-9-9M50 96l9-9M10 27l3 12M10 27l12-3M90 73l-3-12M90 73l-12 3M10 73l12 3M10 73l3-12M90 27l-12-3M90 27l-3 12M50 22l-8-6M50 22l8-6M50 78l-8 6M50 78l8 6"/></svg></div>
     <div style="position:relative">
       <h1>Новогодний календарь: письма от Деда Мороза</h1>
       <p>Вредная Вьюга разорвала волшебную карту, на которой отмечено, где спрятаны подарки. Каждый день ребёнок получает письмо от Деда Мороза, выполняет задание и добывает кусочек карты. 31 декабря карта собирается — и ведёт к подаркам.</p>
@@ -150,7 +150,7 @@ a{color:inherit}
       <div><b>✉️</b>Письмо каждый день — история до самого Нового года</div>
       <div><b>🎯</b>Задания под возраст: поделки, загадки, шифры, добрые дела</div>
       <div><b>🗺️</b>Кусочек карты за каждое задание</div>
-      <div><b>🖨️</b>В телефоне или на печать — с любого дня декабря</div>
+      <div><b>📆</b>От 7 до 31 дня — срок выбираете сами. В телефоне или на печать</div>
     </div>
   </section>
 
@@ -159,7 +159,7 @@ a{color:inherit}
     <div class="frm">
       <div class="nm"><label for="fN">Имя ребёнка</label><input id="fN" maxlength="40" placeholder="Например: Мила или Мила и Тимур" autocomplete="off"></div>
       <div><label for="fA">Возраст</label><select id="fA"></select></div>
-      <div><label for="fS">Начать с</label><input id="fS" type="date"></div>
+      <div class="full"><label for="fD">Сколько дней будет в календаре</label><div class="dsel"><button type="button" class="dchip" data-d="7">7</button><button type="button" class="dchip" data-d="10">10</button><button type="button" class="dchip" data-d="14">14</button><button type="button" class="dchip" data-d="21">21</button><button type="button" class="dchip" data-d="31">31</button><div class="drange"><input id="fD" type="range" min="7" max="31" step="1" aria-label="Количество дней"><b id="fDv"></b></div></div></div>
       <div class="full"><label for="fW">Где 31 декабря будут спрятаны подарки? <span class="note">(можно заполнить позже — увидит только ребёнок в последний день)</span></label><input id="fW" maxlength="60" placeholder="Например: под ёлкой, в шкафу в прихожей"></div>
     </div>
     <div class="toolbar"><button class="btn gold" id="bMake">✨ Собрать календарь</button><span class="note" id="daysNote" style="align-self:center"></span></div>
@@ -186,11 +186,22 @@ a{color:inherit}
       <div><b>2. Задание дня</b>Короткое, на 10–30 минут: поделка, загадка, шифр, игра или доброе дело. Сложные — в выходные.</div>
       <div><b>3. Кусочек карты</b>Выполнили — открывается кусочек карты. 31 декабря крестик покажет, где спрятаны подарки.</div>
     </div>
-    <p class="note" style="margin:12px 0 0">Первые 7 дней — бесплатно. Хотите в новогоднюю ночь настоящее приключение? <a href="/novogodnij-kvest/">Соберите новогодний квест</a> — календарь подводит прямо к нему.</p>
+    <p class="note" style="margin:12px 0 0">Срок — от 7 до 31 дня, последний день всегда 31 декабря. Первые дни — бесплатно. Хотите в новогоднюю ночь настоящее приключение? <a href="/novogodnij-kvest/">Соберите новогодний квест</a> — календарь подводит прямо к нему.</p>
   </section>
 </div>
 
 <div class="modal" id="mod"><div class="letter" id="letter" role="dialog" aria-modal="true"></div></div>
+<div class="modal" id="payMod"><div class="letter" style="max-width:460px">
+  <button class="btn sm ghost x" data-pclose aria-label="Закрыть">✕</button>
+  <div class="lhead" style="font-family:Rubik;font-weight:800;font-size:22px;color:var(--ink)">🔓 Полный календарь — 299 ₽</div>
+  <p class="ltext" style="font-size:15px">Все письма до 31 декабря, все кусочки карты, финал с подарками и печать всех карточек. Ключ придёт на почту — им можно открыть календарь и на другом устройстве.</p>
+  <label for="pEmail" style="font-weight:700;font-size:14px">Почта для ключа и чека</label>
+  <input id="pEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.ru" style="width:100%;font:inherit;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0 10px">
+  <label style="display:flex;gap:8px;font-size:13px;color:var(--muted);align-items:flex-start"><input type="checkbox" id="pAgree" checked style="margin-top:3px">Согласен с <a href="/offer.html" target="_blank">офертой</a> и <a href="/privacy.html" target="_blank">политикой</a></label>
+  <div class="lbtns"><button class="btn gold" id="pGo">Оплатить 299 ₽</button></div>
+  <p class="note" style="margin:12px 0 0">Уже есть ключ или тариф «Праздничный пропуск», «Годовой», «Профи»? <a href="#" id="pKeyLink">Ввести ключ</a></p>
+  <div id="pKeyBox" hidden style="margin-top:8px;display:flex;gap:8px"><input id="pKey" placeholder="Ключ, например XPQ-…" style="flex:1;font:inherit;padding:10px;border:1.5px solid #ddd;border-radius:10px;text-transform:uppercase"><button class="btn sm" id="pKeyGo">Открыть</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <div id="print"></div>
 
@@ -198,6 +209,7 @@ a{color:inherit}
 <script>
 (function(){
 var FREE=7, PRICE=299;
+function freeOf(n){ return n<=10?3:n<=20?5:7; }
 var $=function(id){return document.getElementById(id)};
 var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
@@ -216,13 +228,18 @@ var S=store('xpq_adv')||{};
 (function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
 var A=$('fA'); for(var a=4;a<=10;a++){ var o=document.createElement('option'); o.value=a; o.textContent=a+(a===4?' года':' лет'); A.appendChild(o); }
 var T0=today(), NY=nyOf(T0);
-var minStart=new Date(NY.getFullYear(),11,1), defStart=T0<minStart?minStart:(T0>NY?NY:T0);
-$('fS').min=ymd(new Date(NY.getFullYear(),10,1)); $('fS').max=ymd(NY);
-$('fN').value=S.n||''; A.value=S.a||6; $('fS').value=S.s||ymd(defStart); $('fW').value=S.w||'';
 function daysFrom(s){ return Math.max(1,Math.min(31,Math.round((NY-parse(s))/864e5)+1)); }
-function upNote(){ var n=daysFrom($('fS').value); $('daysNote').textContent=n+' '+plural(n,'день','дня','дней')+' до Нового года · первые 7 бесплатно'; }
+function startOf(n){ return new Date(NY.getFullYear(),11,31-n+1); }
+var left=Math.round((NY-T0)/864e5)+1, defD=Math.max(7,Math.min(31,left>31||left<1?14:left));
+$('fN').value=S.n||''; A.value=S.a||6; $('fW').value=S.w||'';
 function plural(n,a,b,c){ n=Math.abs(n)%100; var m=n%10; return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c; }
-$('fS').onchange=upNote; upNote();
+function setD(n){ n=Math.max(7,Math.min(31,+n||defD)); $('fD').value=n; $('fDv').textContent=n+' '+plural(n,'день','дня','дней');
+  [].forEach.call(document.querySelectorAll('.dchip'),function(b){ b.classList.toggle('on',+b.dataset.d===n); });
+  var st=startOf(n), past=Math.round((T0-st)/864e5), f=freeOf(n);
+  $('daysNote').textContent='С '+st.getDate()+' по 31 декабря · первые '+f+' '+plural(f,'день','дня','дней')+' бесплатно'+(past>0&&T0<=NY?' · прошедшие '+Math.min(past,n)+' '+plural(Math.min(past,n),'день','дня','дней')+' можно пройти сразу':''); }
+[].forEach.call(document.querySelectorAll('.dchip'),function(b){ b.onclick=function(){ setD(b.dataset.d); }; });
+$('fD').oninput=function(){ setD(this.value); };
+setD(S.s?daysFrom(S.s):defD);
 
 /* ---------- генерация ---------- */
 function build(){
@@ -286,12 +303,30 @@ function pieceSVG(n,k){
 }
 
 /* ---------- календарь ---------- */
-var DAYS=[], DONE=store('xpq_adv_done')||{}, PAID=!!store('xpq_adv_paid');
+var API='https://functions.yandexcloud.net/d4el9fue7moq7gi2hjuq', OKT=['advent','pass','year','pro','unlim'];
+var DAYS=[], DONE=store('xpq_adv_done')||{}, PAID=false;
+function nowS(){ return Date.now(); }
+function licOk(l){ return l&&OKT.indexOf(l.tariff)>=0&&(!l.exp||l.exp>nowS()); }
+function checkPaid(){
+  var k=store('xpq_adv_key'); if(licOk(k)) PAID=true;
+  try{ (JSON.parse(localStorage.getItem('xpq_lics')||'[]')||[]).forEach(function(l){ if(licOk(l)) PAID=true; }); }catch(e){}
+}
+checkPaid();
+function activate(key){
+  key=String(key||'').trim().toUpperCase();
+  return fetch(API+'?a=activate&key='+encodeURIComponent(key)).then(function(r){ return r.json(); }).then(function(d){
+    if(!d.ok) throw new Error(d.error||'Ключ не найден');
+    if(OKT.indexOf(d.tariff)<0) throw new Error('Этот ключ — для одного квеста. Для календаря нужен отдельный ключ или пропуск');
+    var l={key:d.key,tariff:d.tariff,exp:d.exp}; store('xpq_adv_key',l);
+    try{ var L=JSON.parse(localStorage.getItem('xpq_lics')||'[]')||[]; L=L.filter(function(x){ return x.key!==d.key; }); L.push({key:d.key,tariff:d.tariff,exp:d.exp,bind:d.bind||'',checked:nowS()}); localStorage.setItem('xpq_lics',JSON.stringify(L)); }catch(e){}
+    PAID=true; return l;
+  });
+}
 function key(){ return (S.n||'')+'|'+S.s; }
 function doneSet(){ return DONE[key()]||(DONE[key()]={}); }
 function fmt(d){ return d.getDate()+' '+MON[d.getMonth()]; }
 function render(){
-  DAYS=build(); var n=DAYS.length, dn=doneSet(), cnt=Object.keys(dn).length, t=today();
+  DAYS=build(); FREE=freeOf(DAYS.length); var n=DAYS.length, dn=doneSet(), cnt=Object.keys(dn).length, t=today();
   $('calSec').hidden=false;
   $('calTitle').textContent='🎄 '+(S.n?S.n+' — календарь ожидания':'Календарь ожидания');
   $('progBar').style.width=(cnt/n*100)+'%';
@@ -306,7 +341,7 @@ function render(){
   });
   $('grid').innerHTML=h;
   $('mapBox').innerHTML=mapSVG(n,dn,S.w,false);
-  $('pwBox').innerHTML=(!PAID&&n>FREE)?'<div class="pw"><div><h3>🔓 Открыть все '+n+' '+plural(n,'день','дня','дней')+' — '+PRICE+' ₽</h3><p>Первые '+FREE+' дней бесплатно. Полный календарь — письма до самого 31 декабря, все кусочки карты и печать всех карточек.</p></div><button class="btn gold" id="bPay">Открыть полный календарь</button></div>':'';
+  $('pwBox').innerHTML=(!PAID&&n>FREE)?'<div class="pw"><div><h3>🔓 Открыть все '+n+' '+plural(n,'день','дня','дней')+' — '+PRICE+' ₽</h3><p>Первые '+FREE+' '+plural(FREE,'день','дня','дней')+' бесплатно. Полный календарь — письма до самого 31 декабря, все кусочки карты и печать всех карточек.</p></div><button class="btn gold" id="bPay">Открыть полный календарь</button></div>':'';
   if($('bPay')) $('bPay').onclick=pay;
 }
 function openDay(i){
@@ -346,9 +381,34 @@ function speak(d){
 }
 function close(){ $('mod').classList.remove('on'); try{ speechSynthesis.cancel(); }catch(e){} }
 $('mod').addEventListener('click',function(e){ if(e.target===$('mod')||e.target.closest('[data-close]')) close(); });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ close(); $('payMod').classList.remove('on'); } });
 $('grid').addEventListener('click',function(e){ var b=e.target.closest('.door'); if(b) openDay(+b.dataset.i); });
-function pay(){ goal('adv_pay_click'); toast('Оплата 299 ₽ подключается — скоро будет доступна'); }
+function pay(){ goal('adv_pay_click'); var e=store('xpq_adv_email'); if(e) $('pEmail').value=e; $('payMod').classList.add('on'); }
+$('payMod').addEventListener('click',function(e){ if(e.target===$('payMod')||e.target.closest('[data-pclose]')) $('payMod').classList.remove('on'); });
+$('pKeyLink').onclick=function(e){ e.preventDefault(); $('pKeyBox').hidden=false; $('pKeyBox').style.display='flex'; $('pKey').focus(); };
+$('pKeyGo').onclick=function(){ var b=this; b.disabled=true; activate($('pKey').value).then(function(){ $('payMod').classList.remove('on'); toast('Календарь открыт полностью! 🎄'); goal('adv_key'); if(S.n) render(); }).catch(function(err){ toast(err.message); }).then(function(){ b.disabled=false; }); };
+$('pGo').onclick=function(){
+  var em=$('pEmail').value.trim(), b=this; if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $('pEmail').focus(); toast('Проверьте почту'); return; }
+  if(!$('pAgree').checked){ toast('Нужно согласие с офертой'); return; }
+  store('xpq_adv_email',em); b.disabled=true; b.textContent='Переходим к оплате…'; goal('pay_start',{tariff:'advent'});
+  fetch(API+'?a=create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tariff:'advent',email:em})}).then(function(r){ return r.json(); }).then(function(d){
+    if(!d.url) throw new Error(d.error||'Не получилось, попробуйте ещё раз');
+    store('xpq_adv_pend',{inv:d.inv,t:nowS()}); location.href=d.url;
+  }).catch(function(err){ toast(err.message); b.disabled=false; b.textContent='Оплатить 299 ₽'; });
+};
+function afterPay(){
+  var q=new URLSearchParams(location.search), pend=store('xpq_adv_pend');
+  if(q.get('fail')){ store('xpq_adv_pend',null); history.replaceState(null,'',location.pathname+location.hash); goal('pay_fail',{tariff:'advent'}); toast('Оплата не прошла. Попробуйте ещё раз'); return; }
+  if(!q.get('paid')) return;
+  var inv=q.get('InvId')||(pend&&pend.inv); history.replaceState(null,'',location.pathname+location.hash); if(!inv) return;
+  toast('Проверяем оплату…'); var n=0;
+  (function poll(){ fetch(API+'?a=status&inv='+encodeURIComponent(inv)).then(function(r){ return r.json(); }).then(function(d){
+    if(d.paid&&d.key) return activate(d.key).then(function(l){ store('xpq_adv_pend',null); goal('pay_success',{tariff:'advent',order_price:299,currency:'RUB'}); toast('Оплата прошла! Ключ '+l.key+' отправлен на почту 🎄'); if(S.n) render(); });
+    if(++n<40) setTimeout(poll,2500); else toast('Оплата ещё обрабатывается — ключ придёт на почту');
+  }).catch(function(){ if(++n<40) setTimeout(poll,2500); }); })();
+}
+afterPay();
+(function(){ var k=store('xpq_adv_key'); if(k&&k.key&&navigator.onLine!==false){ fetch(API+'?a=activate&key='+encodeURIComponent(k.key)).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.ok===false&&(d.revoked||d.expired)){ store('xpq_adv_key',null); PAID=false; checkPaid(); if(S.n) render(); } }).catch(function(){}); } })();
 
 /* ---------- печать ---------- */
 function printAll(){
@@ -377,11 +437,11 @@ $('bPrint').onclick=printAll;
 /* ---------- запуск ---------- */
 $('bMake').onclick=function(){
   var nm=$('fN').value.trim(); if(!nm){ $('fN').focus(); toast('Впишите имя ребёнка'); return; }
-  S={n:nm,a:+A.value,s:$('fS').value||ymd(defStart),w:$('fW').value.trim()}; store('xpq_adv',S);
+  S={n:nm,a:+A.value,s:ymd(startOf(+$('fD').value||defD)),w:$('fW').value.trim()}; store('xpq_adv',S);
   history.replaceState(null,'','#n='+encodeURIComponent(S.n)+'&a='+S.a+'&s='+S.s);
   render(); goal('adv_make',{days:DAYS.length,age:S.a}); $('setup').hidden=true; $('calSec').scrollIntoView({behavior:'smooth'});
 };
-$('bEdit').onclick=function(){ $('setup').hidden=false; $('setup').scrollIntoView({behavior:'smooth'}); };
+$('bEdit').onclick=function(){ setD(DAYS.length); $('setup').hidden=false; $('setup').scrollIntoView({behavior:'smooth'}); };
 if(S.n){ $('setup').hidden=true; render(); }
 })();
 </script>

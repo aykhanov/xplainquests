@@ -66,7 +66,8 @@ body.th-spa .deco-strip{display:block;background-image:var(--stars);height:26px;
 body.mode-landing #landing{display:block}
 html.app-wait #app{visibility:hidden}
 .nyband{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,#b3202f,#d63a3f);color:#fff;text-decoration:none;font-size:15px;line-height:1.35;box-shadow:0 6px 18px rgba(179,32,47,.25)}
-.nyband[hidden]{display:none}.nyband .ny-e{font-size:28px}.nyband .ny-go{margin-left:auto;white-space:nowrap;font-weight:800;background:#fff;color:#b3202f;border-radius:10px;padding:7px 12px}
+.nyband[hidden]{display:none}.advband{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 18px;border-radius:18px;background:#13243d;color:#fff;text-decoration:none;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(19,36,61,.25)}.advband[hidden]{display:none}.advband .ab-e{font-size:32px}.advband .ab-go{margin-left:auto;white-space:nowrap;font-weight:800;background:#f0a020;color:#1d1d1d;border-radius:10px;padding:8px 12px}@media(max-width:760px){.advband{font-size:14px;flex-wrap:wrap}.advband .ab-go{margin-left:0}}.nyband .ny-e{font-size:28px}.nyband .ny-go{margin-left:auto;white-space:nowrap;font-weight:800;background:#fff;color:#b3202f;border-radius:10px;padding:7px 12px}
+.hcar{position:relative}.hslides{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:24px}.hslides::-webkit-scrollbar{display:none}.hslides>.hero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.hero.hadv{background:radial-gradient(circle at 88% 0%,#2d4f86 0,transparent 55%),linear-gradient(160deg,#13243d,#1d3b2f)}.hadv .hfl{position:absolute;pointer-events:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.07;width:280px;left:-80px;bottom:-90px}.hadv .htxt,.hadv .hmlink{position:relative}.hadv .hmlink{display:block}.hbadge{display:inline-block;background:#f0a020;color:#1d1d1d;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin:0 0 12px;letter-spacing:.02em}.hadv .hgo{background:#f0a020;color:#1d1d1d;font-size:18px;padding:16px 24px;border-radius:14px}.hnav{display:flex;justify-content:center;gap:10px;margin:12px 0 0}.hnav[hidden]{display:none}.hdot{font:inherit;font-size:14px;font-weight:700;border:1.5px solid #d9d4cb;background:#fff;color:#55606a;border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.hdot.on{background:#14281d;border-color:#14281d;color:#fff}@media(max-width:760px){.hcar{display:flex;flex-direction:column}.hnav{order:-1;margin:0 0 10px}.hadv .hgo{width:100%}.hdot{font-size:14px;padding:7px 14px}.hdot .hl{display:none}}
 section.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:center}
 .hero .hbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hero .hex{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);font-size:17px;padding:15px 20px;border-radius:14px}
@@ -112,12 +113,12 @@ body.mode-landing #wizard, body.mode-landing #resultScreen, body.mode-landing #m
 .qtag.ok{background:#e3f4e9;color:#1f7a45}.qtag.dr{background:#fff1d6;color:#8a5a00}
 @media print{.pbreak{break-before:page;page-break-before:always}}
 .hero{background:linear-gradient(135deg,#1f6b45 0%,#16425b 55%,#3b1f6b 100%);color:#fff;border-radius:24px;padding:44px 34px;position:relative;overflow:hidden}
-.hero h1{font-size:40px;line-height:1.1;margin:0 0 14px;max-width:640px}
+.hero h1,.hero .hh{font-size:40px;line-height:1.1;margin:0 0 14px;max-width:640px}
 .hero p{font-size:19px;max-width:600px;margin:0 0 24px;opacity:.95}
 .hero .cta{background:#f0a020;color:#1d1d1d;font-size:19px;padding:16px 26px;border-radius:14px}
 .hero .sub{display:block;margin-top:10px;font-size:14px;opacity:.85}
 .hero .emo{position:absolute;right:28px;top:26px;font-size:64px;line-height:1.25;text-align:center;opacity:.95}
-@media(max-width:760px){.hero{padding:30px 22px}.hero h1{font-size:30px}.hero .emo{display:none}}
+@media(max-width:760px){.hero{padding:30px 22px}.hero h1,.hero .hh{font-size:30px}.hero .emo{display:none}}
 .lsec{margin-top:34px}
 .lsec h2{font-size:28px;margin:0 0 6px}
 .lsec .lead{color:var(--muted);margin:0 0 18px;font-size:16px}
@@ -450,7 +451,17 @@ footer a{color:inherit}
   <div id="landing">
     <a class="nyband" data-lt="ny" href="/novogodnij-kvest/" hidden><span class="ny-e">🎄</span><span><b>Новый год уже скоро.</b> Новогодний квест: письмо от Деда Мороза, Вредная Вьюга и мешок с подарками</span><span class="ny-go">Собрать →</span></a>
     <script>(function(){var d=new Date(),m=d.getMonth();if(m===10||m===11||(m===0&&d.getDate()<=10))document.currentScript.previousElementSibling.hidden=false;})();</script>
-    <section class="hero">
+    <div class="hcar" id="hcar"><div class="hslides" id="hslides">
+    <section class="hero hadv" id="hAdv" aria-label="Календарь ожидания Нового года"><svg class="hfl" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M10 27l80 46M10 73l80-46M50 4l-9 9M50 4l9 9M50 96l-9-9M50 96l9-9M10 27l3 12M10 27l12-3M90 73l-3-12M90 73l-12 3M10 73l12 3M10 73l3-12M90 27l-12-3M90 27l-3 12M50 22l-8-6M50 22l8-6M50 78l-8 6M50 78l8 6"/></svg>
+      <div class="htxt"><span class="hbadge">НОВИНКА · ДО 31 ДЕКАБРЯ</span>
+      <h2 class="hh">Календарь ожидания Нового года</h2>
+      <p>Каждый день ребёнок получает письмо от Деда Мороза, выполняет задание и добывает кусочек волшебной карты. 31 декабря карта собирается — и ведёт к подаркам.</p>
+      <div class="hbtns"><a class="btn hgo" href="/advent/" data-advgo>🎄 Собрать календарь</a></div>
+      <span class="sub">От 7 до 31 дня · первые дни бесплатно · для детей 4–10 лет</span>
+      </div>
+      <a class="hmlink" href="/advent/" data-advgo tabindex="-1"><img class="hmock" src="/ex/adv-mock.webp" width="820" height="600" alt="Календарь ожидания: письмо от Деда Мороза, задание дня и волшебная карта" decoding="async" loading="lazy"></a>
+    </section>
+    <section class="hero" aria-label="Квест на детский праздник">
       <div class="htxt">
       <h1>Квест на детский праздник за 5 минут</h1>
       <p>Задания под возраст ваших детей, загадки и шифры, карточки для печати, приглашения гостям и сертификаты. Дома, в садике, в школе или на секции — без аниматора и долгой подготовки.</p>
@@ -459,6 +470,19 @@ footer a{color:inherit}
       </div>
       <img class="hmock" src="/ex/hero-mock.webp" width="820" height="600" alt="Пример готового квеста: сертификат, письмо‑старт от Капитана Бороды и карточка с заданием" decoding="async" data-ex>
     </section>
+    </div>
+    <div class="hnav" id="hnav" hidden><button class="hdot" type="button" data-k="0">🎄 Календарь<span class="hl"> до Нового года</span></button><button class="hdot" type="button" data-k="1">🎉 Квест<span class="hl"> на праздник</span></button></div></div>
+    <script>(function(){var d=new Date(),m=d.getMonth(),on=m===10&&d.getDate()>=15||m===11&&d.getDate()<31,a=document.getElementById('hAdv'),sl=document.getElementById('hslides'),nv=document.getElementById('hnav');
+if(!on){a.remove();return;}nv.hidden=false;var ds=nv.querySelectorAll('.hdot'),cur=0,auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),t;
+function mark(k){cur=k;for(var i=0;i<ds.length;i++)ds[i].classList.toggle('on',i===k);}
+function go(k,sm){sl.scrollTo({left:k*(sl.clientWidth+14),behavior:sm?'smooth':'auto'});mark(k);}
+mark(0);sl.addEventListener('scroll',function(){var k=Math.round(sl.scrollLeft/(sl.clientWidth+14));if(k!==cur)mark(k);},{passive:true});
+function stop(){auto=false;clearInterval(t);}
+for(var i=0;i<ds.length;i++)ds[i].onclick=function(){stop();go(+this.dataset.k,1);try{ym(114339420,'reachGoal','hcar_dot',{k:+this.dataset.k})}catch(e){}};
+['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(e){sl.addEventListener(e,stop,{passive:true});});
+var lk=document.querySelectorAll('[data-advgo]');for(var j=0;j<lk.length;j++)lk[j].addEventListener('click',function(){try{ym(114339420,'reachGoal','adv_banner')}catch(e){}});
+if(auto)t=setInterval(function(){if(!auto||document.hidden)return;var r=sl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(cur?0:1,1);},9000);
+})();</script>
 
     <section class="lsec">
       <h2>Как это работает</h2>
@@ -638,7 +662,7 @@ footer a{color:inherit}
   <footer class="no-print">
     <div style="margin-bottom:8px">Квесты по темам: <a href="/kvest-piraty/">пиратский</a> · <a href="/kvest-kosmos/">космический</a> · <a href="/novogodnij-kvest/">новогодний</a> · <a href="/detektivnyj-kvest/">детективный</a> · <a href="/volshebnyj-kvest/">волшебный</a> · <a href="/kvest-dinozavry/">динозавры</a> · <a href="/kvest-supergeroi/">супергерои</a> · <a href="/kvest-princessy/">принцессы и феи</a> · <a href="/kvest-shpiony/">шпионский</a> · <a href="/nauchnyj-kvest/">научный</a> · <a href="/kvest-rusalki/">подводный мир</a> · <a href="/kvest-dzhungli/">джунгли</a></div>
     <div style="margin-bottom:8px">К праздникам и форматы: <a href="/kvest-23-fevralya/">23 февраля</a> · <a href="/kvest-8-marta/">8 Марта</a> · <a href="/kvest-vypusknoj-detskij-sad/">выпускной в садике</a> · <a href="/kvest-1-sentyabrya/">1 сентября</a> · <a href="/kvest-hellouin/">Хэллоуин</a> · <a href="/kvest-poisk-podarka/">поиск подарка</a> · <a href="/kvest-pobeg-iz-komnaty/">побег из комнаты</a> · <a href="/semejnyj-kvest/">семейный</a></div>
-    <div style="margin-bottom:8px">По возрасту: <a href="/kvest-na-den-rozhdeniya-4-goda/">4 года</a> · <a href="/kvest-na-den-rozhdeniya-5-let/">5 лет</a> · <a href="/kvest-na-den-rozhdeniya-6-let/">6 лет</a> · <a href="/kvest-na-den-rozhdeniya-7-let/">7 лет</a> · <a href="/kvest-na-den-rozhdeniya-8-let/">8 лет</a> · <a href="/kvest-na-den-rozhdeniya-9-let/">9 лет</a> · <a href="/kvest-na-den-rozhdeniya-10-let/">10 лет</a> · <a href="/kvest-v-detskom-sadu/">в детском саду</a> · <a href="/kvest-v-shkole/">в школе</a> · <a href="/zagadki-dlya-kvesta/">загадки для квеста</a></div>
+    <div style="margin-bottom:8px">По возрасту: <a href="/kvest-na-den-rozhdeniya-4-goda/">4 года</a> · <a href="/kvest-na-den-rozhdeniya-5-let/">5 лет</a> · <a href="/kvest-na-den-rozhdeniya-6-let/">6 лет</a> · <a href="/kvest-na-den-rozhdeniya-7-let/">7 лет</a> · <a href="/kvest-na-den-rozhdeniya-8-let/">8 лет</a> · <a href="/kvest-na-den-rozhdeniya-9-let/">9 лет</a> · <a href="/kvest-na-den-rozhdeniya-10-let/">10 лет</a> · <a href="/advent/">календарь ожидания Нового года</a> · <a href="/kvest-v-detskom-sadu/">в детском саду</a> · <a href="/kvest-v-shkole/">в школе</a> · <a href="/zagadki-dlya-kvesta/">загадки для квеста</a></div>
     <div><a href="/offer.html" target="_blank" rel="noopener">Публичная оферта</a> · <a href="/privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a> · <a href="#" id="footTariffs">Тарифы</a></div>
     <div style="margin-top:6px">Ханов Алексей Юрьевич, самозанятый (НПД), ИНН 525633830780 · XPlainQuests@yandex.com</div>
     <div style="margin-top:6px">© 2026 XPlainQuests · все персонажи оригинальные · квесты проводятся под присмотром взрослых</div>
@@ -723,7 +747,7 @@ window.XPQthemes=function(btn){ var bx=d.getElementById('tMoreBox'); if(!bx) ret
 
 <script>
 (function(){
-var APP='/app.js?v=5acb498e7f',st=0,cbs=[],d=document,de=d.documentElement;
+var APP='/app.js?v=049c2a0cf7',st=0,cbs=[],d=document,de=d.documentElement;
 function run(){ var a=cbs; cbs=[]; a.forEach(function(f){ try{ f(); }catch(e){} }); }
 function load(cb){ if(cb) cbs.push(cb); if(st===2){ run(); return; } if(st) return; st=1;
   var s=d.createElement('script'); s.src=APP; s.async=true;
