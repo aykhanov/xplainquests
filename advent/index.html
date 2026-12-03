@@ -88,6 +88,7 @@ a{color:inherit}
 .task{background:#fff;border:2px dashed var(--gold);border-radius:16px;padding:14px}
 .task .tk{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a85a00}
 .task h3{margin:2px 0 6px;font-size:20px}
+.swap{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:#a85a00;cursor:pointer;padding:8px 0 0;text-decoration:underline;text-underline-offset:3px}
 .task p{margin:0}
 .prep{margin-top:10px;font-size:14px;color:var(--muted);background:#f6f4f0;border-radius:10px;padding:8px 10px}
 .ans{margin-top:8px;font-size:14px}
@@ -206,7 +207,7 @@ a{color:inherit}
 <div class="toast" id="toast"></div>
 <div id="print"></div>
 
-<script src="/advent/data.js?v=79d8f117"></script>
+<script src="/advent/data.js?v=d5fd4905"></script>
 <script>
 (function(){
 var FREE=7, PRICE=299;
@@ -226,7 +227,7 @@ function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getIt
 
 /* ---------- настройки ---------- */
 var S=store('xpq_adv')||{};
-(function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ if(S.n!==h.get('n')||S.s!==h.get('s')) S.id=null; S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
+(function(){ var h=new URLSearchParams(location.hash.slice(1)); if(h.get('n')){ if(S.n!==h.get('n')||S.s!==h.get('s')){ S.id=null; S.sw=null; } S.n=h.get('n'); S.a=+h.get('a')||6; S.s=h.get('s'); S.w=h.get('w')||S.w||''; } })();
 var A=$('fA'); for(var a=4;a<=10;a++){ var o=document.createElement('option'); o.value=a; o.textContent=a+(a===4?' года':' лет'); A.appendChild(o); }
 var T0=today(), NY=nyOf(T0);
 function daysFrom(s){ return Math.max(1,Math.min(31,Math.round((NY-parse(s))/864e5)+1)); }
@@ -266,6 +267,7 @@ function build(){
     else { var mid=n-2, k=mid<=1?0:Math.round((i-1)*(ADV.beats.length-1)/Math.max(1,mid-1)); beat=ADV.beats[Math.min(ADV.beats.length-1,k)]; }
     days.push({i:i,date:d,task:t,beat:beat.replace(/\{N\}/g,S.n)});
   }
+  var sw=S.sw||{}; Object.keys(sw).forEach(function(k){ var ix=+k, t2=ADV.tasks.filter(function(x){ return x.id===sw[k]; })[0]; if(t2&&ix<n-1&&days[ix]) days[ix].task=t2; });
   return days;
 }
 
@@ -335,12 +337,12 @@ function cloudNote(){ var e=$('cloudNote'); if(!e) return;
 var CT=null;
 function cloudSave(){
   if(!S.id||!S.n) return;
-  var r={id:S.id,kind:'advent',params:{n:S.n,a:+S.a||6,s:S.s,w:S.w||''},done:doneSet(),created:S.c||nowS(),updated:nowS()};
+  var r={id:S.id,kind:'advent',params:{n:S.n,a:+S.a||6,s:S.s,w:S.w||'',sw:S.sw||{}},done:doneSet(),created:S.c||nowS(),updated:nowS()};
   qPutL(r); cloudNote(); clearTimeout(CT);
   if(TOK) CT=setTimeout(function(){ api('qsave',{token:TOK,quest:r}).catch(function(e){ if(e.status===401){ TOK=''; try{ localStorage.setItem('xpq_tok',''); }catch(x){} cloudNote(); } }); },500);
 }
 function loadRec(r){
-  S={id:r.id,n:r.params.n,a:+r.params.a||6,s:r.params.s,w:r.params.w||'',c:r.created}; store('xpq_adv',S);
+  S={id:r.id,n:r.params.n,a:+r.params.a||6,s:r.params.s,w:r.params.w||'',sw:r.params.sw||{},c:r.created}; store('xpq_adv',S);
   var k=key(), cur=DONE[k]||{}; Object.keys(r.done||{}).forEach(function(i){ cur[i]=1; }); DONE[k]=cur; store('xpq_adv_done',DONE);
 }
 if(TOK) api('me',{token:TOK}).then(function(d){
@@ -370,6 +372,17 @@ function render(){
   $('pwBox').innerHTML=(!PAID&&n>FREE)?'<div class="pw"><div><h3>🔓 Открыть все '+n+' '+plural(n,'день','дня','дней')+' — '+PRICE+' ₽</h3><p>Первые '+FREE+' '+plural(FREE,'день','дня','дней')+' бесплатно. Полный календарь — письма до самого 31 декабря, все кусочки карты и печать всех карточек.</p></div><button class="btn gold" id="bPay">Открыть полный календарь</button></div>':'';
   if($('bPay')) $('bPay').onclick=pay;
 }
+function swapTask(i){
+  var age=+S.a||6, cur=DAYS[i].task, used={}; DAYS.forEach(function(d){ used[d.task.id]=1; });
+  var prev=DAYS[i-1]&&DAYS[i-1].task.k, next=DAYS[i+1]&&DAYS[i+1].task.k, we=DAYS[i].date.getDay()%6===0;
+  var pool=ADV.tasks.filter(function(t){ return t.a[0]<=age&&t.a[1]>=age&&t.id!==cur.id&&(we||!t.w); });
+  var fresh=pool.filter(function(t){ return !used[t.id]; }), best=fresh.filter(function(t){ return t.k!==prev&&t.k!==next&&t.k!==cur.k; });
+  var c=best.length?best:fresh.length?fresh:pool; if(!c.length) return;
+  var t=c[Math.floor(Math.random()*c.length)];
+  S.sw=S.sw||{}; S.sw[i]=t.id; store('xpq_adv',S); render(); cloudSave(); openDay(i);
+  var tb=document.querySelector('#letter .task'); if(tb) tb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  toast('Задание заменено 🔄'); goal('adv_swap',{day:i+1});
+}
 function openDay(i){
   var d=DAYS[i], n=DAYS.length, t=today();
   if(!PAID&&i>=FREE){ goal('adv_paywall',{day:i+1}); return pay(); }
@@ -384,13 +397,14 @@ function openDay(i){
       '<p class="note">Хотите, чтобы поиск подарков стал целым приключением? <a href="/create/?theme=ny">Соберите новогодний квест</a> — с письмом, заданиями и сертификатами.</p>'
      :'<div class="task"><div class="tk">'+tk.e+' Задание дня · '+esc(tk.k)+'</div><h3>'+esc(tk.t)+'</h3><p>'+esc(tk.x)+'</p>'+
       (tk.ans?'<details class="ans"><summary>Ответ для взрослого</summary>'+esc(tk.ans.toUpperCase())+'</details>':'')+
-      (tk.prep?'<div class="prep">👩 Взрослому: '+esc(tk.prep)+'</div>':'')+'</div>'+
+      (tk.prep?'<div class="prep">👩 Взрослому: '+esc(tk.prep)+'</div>':'')+(dn[i]?'':'<button class="swap" id="bSwap" type="button">🔄 Не подходит? Заменить задание</button>')+'</div>'+
       '<div class="piece">'+pieceSVG(n,i)+'<div><b>Награда: кусочек карты №'+(i+1)+'</b><div class="note">'+(dn[i]?'Уже на карте ✓':'Появится на карте, когда задание выполнено.')+'</div></div></div>')+
     '<div class="lbtns">'+('speechSynthesis' in window?'<button class="btn ghost" id="bVoice">🔊 Прочитать письмо</button>':'')+
     (last?'<button class="btn red" data-close>🎄 С Новым годом!</button>':dn[i]?'<button class="btn ghost" data-close>Закрыть</button>':'<button class="btn" id="bDone">✅ Выполнили! Получить кусочек</button>')+'</div>';
   $('letter').innerHTML=h; $('mod').classList.add('on'); goal('adv_open',{day:i+1});
   if(last&&!dn[i]){ dn[i]=1; store('xpq_adv_done',DONE); cloudSave(); }
   if($('bVoice')) $('bVoice').onclick=function(){ speak(d); };
+  if($('bSwap')) $('bSwap').onclick=function(){ swapTask(i); };
   if($('bDone')) $('bDone').onclick=function(){
     dn[i]=1; store('xpq_adv_done',DONE); cloudSave(); close(); render(); goal('adv_done',{day:i+1});
     var f=document.querySelector('#mapBox .fog[data-k="'+i+'"]'); if(f){ f.classList.remove('gone'); setTimeout(function(){ f.classList.add('gone'); },60); $('mapBox').scrollIntoView({behavior:'smooth',block:'center'}); }
@@ -463,7 +477,7 @@ $('bPrint').onclick=printAll;
 /* ---------- запуск ---------- */
 $('bMake').onclick=function(){
   var nm=$('fN').value.trim(); if(!nm){ $('fN').focus(); toast('Впишите имя ребёнка'); return; }
-  var same=S.id&&S.n===nm; S={id:same?S.id:newId(),c:same?S.c:nowS(),n:nm,a:+A.value,s:ymd(startOf(+$('fD').value||defD)),w:$('fW').value.trim()}; store('xpq_adv',S);
+  var same=S.id&&S.n===nm, ns=ymd(startOf(+$('fD').value||defD)), keepSw=same&&S.s===ns&&+S.a===+A.value; S={id:same?S.id:newId(),c:same?S.c:nowS(),n:nm,a:+A.value,s:ns,w:$('fW').value.trim(),sw:keepSw?S.sw:null}; store('xpq_adv',S);
   history.replaceState(null,'','#n='+encodeURIComponent(S.n)+'&a='+S.a+'&s='+S.s);
   render(); cloudSave(); goal('adv_make',{days:DAYS.length,age:S.a}); $('setup').hidden=true; $('calSec').scrollIntoView({behavior:'smooth'});
 };
